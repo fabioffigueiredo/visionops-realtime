@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
+  <title id="title">Mockup ilustrativo do painel VisionOps</title>
+  <desc id="desc">Interface conceitual com vídeo, caixas de detecção e métricas operacionais fictícias.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#10263c"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#183451"/>
+      <stop offset="1" stop-color="#0c1b2c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#000" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="820" rx="24" fill="url(#bg)"/>
+  <rect x="40" y="34" width="1320" height="74" rx="16" fill="#0d2033" stroke="#24435e"/>
+  <circle cx="78" cy="71" r="14" fill="#2dd4bf"/>
+  <text x="106" y="78" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="700">VisionOps Realtime</text>
+  <rect x="1040" y="54" width="286" height="35" rx="17" fill="#422006" stroke="#f59e0b"/>
+  <text x="1183" y="77" text-anchor="middle" fill="#fbbf24" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">MOCKUP ILUSTRATIVO</text>
+
+  <g filter="url(#shadow)">
+    <rect x="40" y="136" width="880" height="600" rx="18" fill="#0d2033" stroke="#24435e"/>
+    <rect x="66" y="186" width="828" height="478" rx="12" fill="url(#frame)"/>
+  </g>
+  <text x="68" y="170" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="600">Fluxo de vídeo • demonstração fictícia</text>
+
+  <path d="M66 584 L210 488 L336 530 L470 430 L614 490 L760 386 L894 460 L894 664 L66 664 Z" fill="#143451"/>
+  <path d="M66 612 L222 540 L382 594 L546 512 L720 568 L894 498 L894 664 L66 664 Z" fill="#193f5d"/>
+  <rect x="224" y="306" width="162" height="232" fill="none" stroke="#2dd4bf" stroke-width="4"/>
+  <rect x="214" y="274" width="174" height="30" rx="6" fill="#0f766e"/>
+  <text x="301" y="295" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="15">pessoa #12 • 0,91</text>
+  <circle cx="305" cy="354" r="32" fill="#64748b"/>
+  <path d="M270 408 Q305 374 340 408 L357 510 L252 510 Z" fill="#64748b"/>
+
+  <rect x="552" y="392" width="244" height="146" fill="none" stroke="#60a5fa" stroke-width="4"/>
+  <rect x="542" y="360" width="198" height="30" rx="6" fill="#1d4ed8"/>
+  <text x="641" y="381" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="15">veículo #08 • 0,87</text>
+  <path d="M579 470 L624 414 H736 L774 470 Z" fill="#64748b"/>
+  <circle cx="624" cy="501" r="25" fill="#1e293b" stroke="#94a3b8" stroke-width="8"/>
+  <circle cx="728" cy="501" r="25" fill="#1e293b" stroke="#94a3b8" stroke-width="8"/>
+
+  <rect x="66" y="684" width="828" height="28" rx="14" fill="#132a40"/>
+  <rect x="66" y="684" width="486" height="28" rx="14" fill="#0f766e"/>
+  <circle cx="552" cy="698" r="12" fill="#5eead4"/>
+
+  <g filter="url(#shadow)">
+    <rect x="950" y="136" width="410" height="600" rx="18" fill="#0d2033" stroke="#24435e"/>
+  </g>
+  <text x="980" y="180" fill="#f8fafc" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Observabilidade</text>
+  <text x="980" y="214" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="15">Valores fictícios para composição visual</text>
+
+  <g font-family="Inter,Arial,sans-serif">
+    <rect x="980" y="246" width="350" height="96" rx="14" fill="#102a42"/>
+    <text x="1004" y="278" fill="#94a3b8" font-size="15">LATÊNCIA P95</text>
+    <text x="1004" y="321" fill="#f8fafc" font-size="34" font-weight="700">7,7 ms</text>
+    <text x="1244" y="316" fill="#5eead4" font-size="16">MPS</text>
+
+    <rect x="980" y="362" width="350" height="96" rx="14" fill="#102a42"/>
+    <text x="1004" y="394" fill="#94a3b8" font-size="15">DETECÇÕES / MIN</text>
+    <text x="1004" y="437" fill="#f8fafc" font-size="34" font-weight="700">128</text>
+    <path d="M1208 430 L1233 405 L1254 421 L1288 386" fill="none" stroke="#60a5fa" stroke-width="4"/>
+
+    <rect x="980" y="478" width="350" height="96" rx="14" fill="#102a42"/>
+    <text x="1004" y="510" fill="#94a3b8" font-size="15">CONFIANÇA MEDIANA</text>
+    <text x="1004" y="553" fill="#f8fafc" font-size="34" font-weight="700">0,89</text>
+    <rect x="1194" y="526" width="108" height="12" rx="6" fill="#24435e"/>
+    <rect x="1194" y="526" width="89" height="12" rx="6" fill="#2dd4bf"/>
+
+    <rect x="980" y="594" width="350" height="110" rx="14" fill="#102a42"/>
+    <text x="1004" y="626" fill="#94a3b8" font-size="15">INDICADOR DE DRIFT (PSI)</text>
+    <text x="1004" y="670" fill="#f8fafc" font-size="34" font-weight="700">0,07</text>
+    <rect x="1198" y="641" width="105" height="34" rx="17" fill="#064e3b"/>
+    <text x="1250" y="663" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">ESTÁVEL</text>
+  </g>
+
+  <text x="40" y="782" fill="#94a3b8" font-family="Inter,Arial,sans-serif" font-size="14">Exemplo visual — dados, objetos e métricas fictícios. Não representa uma execução real do modelo.</text>
+</svg>

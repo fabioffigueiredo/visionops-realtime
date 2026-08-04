@@ -1,19 +1,35 @@
 # VisionOps Realtime
 
-An open, reproducible computer-vision engineering project focused on the work around a model:
-serving, tracking, latency, monitoring, drift and privacy.
+Projeto aberto e reproduzível de engenharia de visão computacional, concentrado no que acontece ao
+redor do modelo: entrega, tracking, latência, monitoramento, drift e privacidade.
 
-The repository starts with a tested FastAPI inference contract, an optional Ultralytics adapter,
-ByteTrack support for video sessions, operational metrics and a benchmark harness for Apple Silicon.
-It does **not** ship weights, private data or fabricated model results.
+O repositório oferece um contrato de inferência testado com FastAPI, adaptador opcional para
+Ultralytics, suporte a ByteTrack em sessões de vídeo, métricas operacionais e um executor de
+benchmarks para Apple Silicon. O projeto **não** distribui pesos, dados privados nem resultados
+fabricados de modelos.
 
-## Why this project
+## Demonstração visual
 
-Moving computer vision from a notebook to a service changes the questions: Which checkpoint and
-threshold are appropriate? What is the p95 latency? Has confidence distribution shifted? Can the
-result be reproduced? Which privacy constraints apply? VisionOps makes those questions visible.
+### API em execução
 
-## Quick start
+A imagem abaixo é uma captura real da documentação OpenAPI gerada pelo serviço local:
+
+![Swagger/OpenAPI do VisionOps em execução](docs/images/swagger-api.png)
+
+### Painel planejado
+
+O painel abaixo é um **mockup ilustrativo com dados fictícios**. Ele representa a direção visual da
+futura demonstração de detecção, tracking e observabilidade; ainda não é uma interface implementada.
+
+![Mockup ilustrativo do painel VisionOps](docs/images/painel-visionops-placeholder.png)
+
+## Por que este projeto existe
+
+Levar visão computacional do notebook para um serviço muda as perguntas: qual checkpoint e limiar
+são adequados? Qual é a latência p95? A distribuição de confiança mudou? O resultado pode ser
+reproduzido? Quais restrições de privacidade se aplicam? O VisionOps torna essas decisões visíveis.
+
+## Início rápido
 
 ```bash
 python -m venv .venv
@@ -24,10 +40,10 @@ export VISIONOPS_DEVICE=mps
 visionops serve
 ```
 
-The API exposes `GET /health`, `POST /v1/detect` and `GET /v1/metrics`. Images are base64-encoded in
-the request and processed in memory. OpenAPI documentation is available at `/docs`.
+A API expõe `GET /health`, `POST /v1/detect` e `GET /v1/metrics`. As imagens são enviadas em base64 e
+processadas somente em memória. A documentação OpenAPI fica disponível em `/docs`.
 
-Run tests without downloading a model:
+Execute os testes sem baixar um modelo:
 
 ```bash
 pip install ".[dev]"
@@ -35,47 +51,50 @@ ruff check .
 pytest -q
 ```
 
-Run a local benchmark only with a licensed test image:
+Execute um benchmark local somente com uma imagem de teste licenciada:
 
 ```bash
 visionops benchmark --model yolo11n.pt --image path/to/open-image.jpg --runs 30 --device mps \
   --output artifacts/m5-pro-yolo11n.json
 ```
 
-The generated JSON labels its scope as a local benchmark. Add the image source and license to the
-experiment notes before publishing a result.
+O JSON gerado identifica explicitamente o escopo como benchmark local. Antes de publicar qualquer
+resultado, registre a origem e a licença da imagem nas notas do experimento.
 
-## First Apple Silicon benchmark
+## Primeiro benchmark em Apple Silicon
 
-The first checked-in benchmark uses a locally generated 640×640 synthetic frame, so it measures
-runtime latency without introducing personal data or claiming detection accuracy. On a MacBook Pro
-with M5 Pro and 24 GB RAM, YOLO11n ran 30 post-warm-up iterations:
+O primeiro benchmark versionado usa um quadro sintético de 640×640 gerado localmente. Assim, ele
+mede a latência de execução sem introduzir dados pessoais nem alegar acurácia de detecção. Em um
+MacBook Pro com M5 Pro e 24 GB de RAM, o YOLO11n executou 30 iterações após o aquecimento:
 
-| Device | Mean | p50 | p95 |
+| Dispositivo | Média | p50 | p95 |
 |---|---:|---:|---:|
 | Apple MPS | 5.48 ms | 5.06 ms | 7.69 ms |
 | CPU | 24.73 ms | 24.72 ms | 25.50 ms |
 
-For this narrow local test, MPS was about 4.9× faster at p50. These numbers are not accuracy results,
-video-throughput results or a general hardware claim. Raw results are in [`benchmarks/`](benchmarks/).
+Neste teste local específico, o MPS foi aproximadamente 4,9× mais rápido em p50. Esses números não
+são resultados de acurácia, throughput de vídeo ou uma afirmação geral sobre o hardware. Os dados
+brutos estão em [`benchmarks/`](benchmarks/).
 
-## Current scope
+## Escopo atual
 
-- YOLO inference through an optional adapter.
-- ByteTrack through the Ultralytics tracking path.
-- FastAPI serving with explicit image-size limits.
-- Latency percentiles, confidence distribution, class counts and PSI drift indicator.
-- Model card, data card, privacy analysis, Docker and CI.
-- Export to ONNX/Core ML and MLflow tracking are the next measured experiments, not completed claims.
+- Inferência YOLO por meio de um adaptador opcional.
+- ByteTrack pelo fluxo de tracking do Ultralytics.
+- Serviço FastAPI com limites explícitos para o tamanho das imagens.
+- Percentis de latência, distribuição de confiança, contagem de classes e indicador PSI de drift.
+- Model card, data card, análise de privacidade, Docker e integração contínua.
+- Exportação para ONNX/Core ML e rastreamento com MLflow são os próximos experimentos; não são
+  apresentados como funcionalidades concluídas.
 
-See [architecture](docs/ARCHITECTURE.md), [model card](docs/MODEL_CARD.md),
-[data card](docs/DATA_CARD.md) and [privacy](docs/PRIVACY.md).
+Consulte a [arquitetura](docs/ARCHITECTURE.md), o [model card](docs/MODEL_CARD.md), o
+[data card](docs/DATA_CARD.md) e a [análise de privacidade](docs/PRIVACY.md).
 
-## Responsible use
+## Uso responsável
 
-This project is not designed for face recognition, biometric inference, individual surveillance or
-automated high-impact decisions. Do not send employer, client or otherwise confidential material.
+Este projeto não foi desenvolvido para reconhecimento facial, inferência biométrica, vigilância
+individual ou decisões automatizadas de alto impacto. Não envie materiais de empregadores, clientes
+ou qualquer conteúdo confidencial.
 
-## License
+## Licença
 
-MIT. Model weights and datasets retain their own licenses.
+MIT. Pesos de modelos e conjuntos de dados mantêm suas respectivas licenças.

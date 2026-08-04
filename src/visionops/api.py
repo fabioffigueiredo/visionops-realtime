@@ -26,10 +26,13 @@ def create_app(detector: Detector | None = None) -> FastAPI:
     app = FastAPI(
         title="VisionOps Realtime",
         version="0.1.0",
-        description="Observable object detection without image retention or identity recognition.",
+        description=(
+            "Detecção de objetos observável, sem retenção de imagens ou reconhecimento "
+            "de identidade."
+        ),
     )
 
-    @app.get("/health", response_model=HealthResponse)
+    @app.get("/health", response_model=HealthResponse, summary="Saúde do serviço")
     def health() -> HealthResponse:
         return HealthResponse(
             status="ok" if service else "configuration-required",
@@ -37,7 +40,7 @@ def create_app(detector: Detector | None = None) -> FastAPI:
             model=service.detector.name if service else configured_model,
         )
 
-    @app.post("/v1/detect", response_model=DetectionResponse)
+    @app.post("/v1/detect", response_model=DetectionResponse, summary="Executar detecção")
     def detect(request: ImageRequest) -> DetectionResponse:
         if service is None:
             raise HTTPException(status_code=503, detail="Set VISIONOPS_MODEL to enable inference")
@@ -46,7 +49,7 @@ def create_app(detector: Detector | None = None) -> FastAPI:
         except InvalidImageError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    @app.get("/v1/metrics")
+    @app.get("/v1/metrics", summary="Métricas operacionais")
     def operational_metrics() -> dict[str, object]:
         return metrics.snapshot()
 
