@@ -20,6 +20,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install ".[dev,vision]"
 export VISIONOPS_MODEL=yolo11n.pt
+export VISIONOPS_DEVICE=mps
 visionops serve
 ```
 
@@ -37,12 +38,26 @@ pytest -q
 Run a local benchmark only with a licensed test image:
 
 ```bash
-visionops benchmark --model yolo11n.pt --image path/to/open-image.jpg --runs 30 \
+visionops benchmark --model yolo11n.pt --image path/to/open-image.jpg --runs 30 --device mps \
   --output artifacts/m5-pro-yolo11n.json
 ```
 
 The generated JSON labels its scope as a local benchmark. Add the image source and license to the
 experiment notes before publishing a result.
+
+## First Apple Silicon benchmark
+
+The first checked-in benchmark uses a locally generated 640×640 synthetic frame, so it measures
+runtime latency without introducing personal data or claiming detection accuracy. On a MacBook Pro
+with M5 Pro and 24 GB RAM, YOLO11n ran 30 post-warm-up iterations:
+
+| Device | Mean | p50 | p95 |
+|---|---:|---:|---:|
+| Apple MPS | 5.48 ms | 5.06 ms | 7.69 ms |
+| CPU | 24.73 ms | 24.72 ms | 25.50 ms |
+
+For this narrow local test, MPS was about 4.9× faster at p50. These numbers are not accuracy results,
+video-throughput results or a general hardware claim. Raw results are in [`benchmarks/`](benchmarks/).
 
 ## Current scope
 
@@ -64,4 +79,3 @@ automated high-impact decisions. Do not send employer, client or otherwise confi
 ## License
 
 MIT. Model weights and datasets retain their own licenses.
-

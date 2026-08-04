@@ -16,8 +16,11 @@ def create_app(detector: Detector | None = None) -> FastAPI:
     metrics = MetricsStore()
     configured_model = os.getenv("VISIONOPS_MODEL")
     tracking = os.getenv("VISIONOPS_TRACKING", "false").lower() == "true"
+    device = os.getenv("VISIONOPS_DEVICE") or None
     if detector is None and configured_model:
-        detector = UltralyticsDetector(configured_model, enable_tracking=tracking)
+        detector = UltralyticsDetector(
+            configured_model, enable_tracking=tracking, device=device
+        )
     service = InferenceService(detector, metrics) if detector else None
 
     app = FastAPI(
@@ -51,4 +54,3 @@ def create_app(detector: Detector | None = None) -> FastAPI:
 
 
 app = create_app()
-

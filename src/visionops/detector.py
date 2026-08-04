@@ -30,7 +30,9 @@ class Detector(Protocol):
 class UltralyticsDetector:
     """YOLO inference with an optional ByteTrack path for video workloads."""
 
-    def __init__(self, model_path: str, *, enable_tracking: bool = False) -> None:
+    def __init__(
+        self, model_path: str, *, enable_tracking: bool = False, device: str | None = None
+    ) -> None:
         try:
             from ultralytics import YOLO
         except ImportError as exc:  # pragma: no cover - optional dependency
@@ -38,14 +40,22 @@ class UltralyticsDetector:
         self._model = YOLO(model_path)
         self.name = model_path
         self.enable_tracking = enable_tracking
+        self.device = device
 
     def predict(self, image: np.ndarray, confidence: float) -> DetectorOutput:
         if self.enable_tracking:
             results = self._model.track(
-                image, conf=confidence, persist=True, tracker="bytetrack.yaml", verbose=False
+                image,
+                conf=confidence,
+                persist=True,
+                tracker="bytetrack.yaml",
+                device=self.device,
+                verbose=False,
             )
         else:
-            results = self._model.predict(image, conf=confidence, verbose=False)
+            results = self._model.predict(
+                image, conf=confidence, device=self.device, verbose=False
+            )
 
         detections: list[Detection] = []
         result = results[0]
@@ -72,4 +82,3 @@ class UltralyticsDetector:
                 )
             )
         return DetectorOutput(detections=detections, model_name=self.name)
-

@@ -13,11 +13,11 @@ import numpy as np
 from .detector import UltralyticsDetector
 
 
-def benchmark(model: str, image: Path, runs: int) -> dict[str, object]:
+def benchmark(model: str, image: Path, runs: int, device: str | None) -> dict[str, object]:
     from PIL import Image
 
     frame = np.asarray(Image.open(image).convert("RGB"))
-    detector = UltralyticsDetector(model)
+    detector = UltralyticsDetector(model, device=device)
     detector.predict(frame, 0.35)  # warm-up is intentionally excluded
     samples: list[float] = []
     for _ in range(runs):
@@ -29,6 +29,7 @@ def benchmark(model: str, image: Path, runs: int) -> dict[str, object]:
         "image": str(image),
         "runs": runs,
         "device": platform.platform(),
+        "inference_device": device or "runtime-default",
         "latency_ms": {
             "mean": float(np.mean(samples)),
             "p50": float(np.percentile(samples, 50)),
@@ -48,6 +49,7 @@ def main() -> None:
     bench.add_argument("--model", required=True)
     bench.add_argument("--image", type=Path, required=True)
     bench.add_argument("--runs", type=int, default=30)
+    bench.add_argument("--device", help="Ultralytics device, e.g. mps or cpu")
     bench.add_argument("--output", type=Path)
     args = parser.parse_args()
 
@@ -57,7 +59,7 @@ def main() -> None:
         uvicorn.run("visionops.api:app", host=args.host, port=args.port)
         return
 
-    result = benchmark(args.model, args.image, args.runs)
+    result = benchmark(args.model, args.image, args.runs, args.device)
     rendered = json.dumps(result, indent=2, ensure_ascii=False)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -67,4 +69,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

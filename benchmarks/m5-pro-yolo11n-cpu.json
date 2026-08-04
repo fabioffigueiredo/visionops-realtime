@@ -1,0 +1,13 @@
+{
+  "model": "yolo11n.pt",
+  "image": "/tmp/visionops-synthetic.png",
+  "runs": 30,
+  "device": "macOS-26.5.2-arm64-arm-64bit",
+  "inference_device": "cpu",
+  "latency_ms": {
+    "mean": 24.729836000066523,
+    "p50": 24.721541502003674,
+    "p95": 25.49561060113774
+  },
+  "claim_scope": "local benchmark; not a general performance claim"
+}
