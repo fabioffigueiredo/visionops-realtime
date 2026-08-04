@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.onnx
+*.pt
+*.mlpackage/
+mlruns/
+artifacts/
+data/
+.DS_Store
+
