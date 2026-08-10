@@ -8,20 +8,24 @@ Ultralytics, suporte a ByteTrack em sessões de vídeo, métricas operacionais e
 benchmarks para Apple Silicon. O projeto **não** distribui pesos, dados privados nem resultados
 fabricados de modelos.
 
-## Demonstração visual
+## Evidência visual
+
+### Tracking em vídeo público licenciado
+
+O frame abaixo vem de uma execução separada do benchmark: YOLO11n e ByteTrack foram aplicados
+localmente a um vídeo público licenciado pelo Pexels. Ele mostra dez veículos com IDs de tracking,
+sem pessoas proeminentes. É uma prova visual de detecção e associação de trajetórias — não mede
+acurácia, throughput de vídeo ou os 5,06 ms do benchmark sintético.
+
+![Frame real do VisionOps com veículos detectados, IDs de tracking e trajetórias](docs/images/tracking-evidence.png)
+
+Fonte e licença: [vídeo de Peter Erb no Pexels](https://www.pexels.com/video/vehicle-on-the-road-during-daytime-9073458/) · [Pexels License](https://www.pexels.com/license/).
 
 ### API em execução
 
 A imagem abaixo é uma captura real da documentação OpenAPI gerada pelo serviço local:
 
 ![Swagger/OpenAPI do VisionOps em execução](docs/images/swagger-api.png)
-
-### Painel planejado
-
-O painel abaixo é um **mockup ilustrativo com dados fictícios**. Ele representa a direção visual da
-futura demonstração de detecção, tracking e observabilidade; ainda não é uma interface implementada.
-
-![Mockup ilustrativo do painel VisionOps](docs/images/painel-visionops-placeholder.png)
 
 ## Por que este projeto existe
 
