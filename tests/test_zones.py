@@ -38,3 +38,27 @@ def test_line_crossing_ignores_untracked_and_filtered():
     assert counter.update([det(None, 50, 150), det(9, 50, 150, "person")]) == {
         "in": 0, "out": 0,
     }
+
+
+def test_line_crossing_only_within_finite_segment():
+    counter = LineCrossingCounter(line_a=(0, 100), line_b=(200, 100))
+    counter.update([det(1, 500, 50)])  # beyond segment end
+    assert counter.update([det(1, 500, 150)]) == {"in": 0, "out": 0}
+
+
+def test_line_crossing_hysteresis_ignores_jitter_near_line():
+    counter = LineCrossingCounter(line_a=(0, 100), line_b=(200, 100), hysteresis=5)
+    counter.update([det(1, 50, 80)])
+    counter.update([det(1, 50, 103)])  # inside hysteresis band
+    counter.update([det(1, 50, 97)])
+    assert counter.counts == {"in": 0, "out": 0}
+    assert counter.update([det(1, 50, 120)]) == {"in": 1, "out": 0}
+
+
+def test_line_crossing_prunes_stale_tracks():
+    counter = LineCrossingCounter(line_a=(0, 100), line_b=(200, 100), track_ttl_frames=2)
+    counter.update([det(1, 50, 50)])
+    counter.update([])
+    counter.update([])
+    counter.update([])  # stale, forgotten
+    assert counter.update([det(1, 50, 150)]) == {"in": 0, "out": 0}
