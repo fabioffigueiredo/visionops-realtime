@@ -61,19 +61,43 @@ class LineCrossingCounter:
     line_a: Point
     line_b: Point
     labels: set[str] | None = None
+    hysteresis: float = 0.0
+    track_ttl_frames: int | None = None
     _last_side: dict[int, int] = field(default_factory=dict)
+    _last_seen: dict[int, int] = field(default_factory=dict)
+    _frame: int = 0
     counts: dict[str, int] = field(default_factory=lambda: {"in": 0, "out": 0})
     crossings: list[tuple[int, str, str]] = field(default_factory=list)
 
     def update(self, detections: list[Detection]) -> dict[str, int]:
+        self._frame += 1
+        if self.track_ttl_frames is not None:
+            stale = [t for t, seen in self._last_seen.items()
+                     if self._frame - seen > self.track_ttl_frames]
+            for track_id in stale:
+                self._last_seen.pop(track_id, None)
+                self._last_side.pop(track_id, None)
         for det in detections:
             if det.track_id is None:
                 continue
             if self.labels is not None and det.label not in self.labels:
                 continue
-            side_value = _side(_center(det), self.line_a, self.line_b)
-            if side_value == 0:
+            center = _center(det)
+            # Finite segment: projection must fall between a and b, so a
+            # gate line does not count vehicles crossing its extension.
+            dx, dy = self.line_b[0] - self.line_a[0], self.line_b[1] - self.line_a[1]
+            length_sq = dx * dx + dy * dy
+            if length_sq == 0:
                 continue
+            projection = ((center[0] - self.line_a[0]) * dx
+                          + (center[1] - self.line_a[1]) * dy) / length_sq
+            if not 0.0 <= projection <= 1.0:
+                continue
+            side_value = _side(center, self.line_a, self.line_b)
+            distance = abs(side_value) / (length_sq ** 0.5)
+            if distance <= self.hysteresis:
+                continue
+            self._last_seen[det.track_id] = self._frame
             side = 1 if side_value > 0 else -1
             previous = self._last_side.get(det.track_id)
             if previous is not None and previous != side:
